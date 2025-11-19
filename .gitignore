@@ -1,0 +1,7 @@
+# 敏感文件
+.env
+
+# 依赖和构建输出
+node_modules
+/dist
+/build
