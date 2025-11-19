@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AO3 同人文导航</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="logo">AO3 同人文导航</div>
+      <nav class="nav">
+        <button class="nav-btn" data-page="home">首页</button>
+        <button class="nav-btn" data-page="list">作品列表</button>
+        <button class="nav-btn" data-page="favorites">收藏夹</button>
+        <button class="nav-btn" data-page="about">说明</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 首页 -->
+      <section id="page-home" class="page active">
+        <h1> 推荐作品</h1>
+        <p class="subtitle">
+          本站只展示元数据与标签，不提供 TXT 下载，点击卡片可跳转 AO3 原文。
+        </p>
+        <div id="home-fandoms" class="chips"></div>
+        <h2>推荐 CP</h2>
+        <div id="home-cps" class="chips"></div>
+        <h2>最近收录的作品</h2>
+        <div id="home-works" class="card-list"></div>
+      </section>
+
+      <!-- 列表页 -->
+      <section id="page-list" class="page">
+        <h1>按 Fandom / 标签浏览 AO3 同人文</h1>
+        <div class="filters">
+          <label>
+            Fandom：
+            <select id="filter-fandom">
+              <option value="">全部</option>
+            </select>
+          </label>
+          <label>
+            关键词：
+            <input id="filter-keyword" type="text" placeholder="标题 / 作者 / 标签" />
+          </label>
+          <label>
+            排序：
+            <select id="filter-sort">
+              <option value="newest">最新收录</option>
+              <option value="word_desc">字数从多到少</option>
+              <option value="word_asc">字数从少到多</option>
+            </select>
+          </label>
+          <button id="filter-apply">搜索</button>
+        </div>
+        <div>
+          <span class="subtitle">热门标签：</span>
+          <div id="filter-tags" class="chips"></div>
+        </div>
+        <div id="list-works" class="card-list"></div>
+      </section>
+
+      <!-- 收藏夹 -->
+      <section id="page-favorites" class="page">
+        <h1>我的收藏夹</h1>
+        <p class="subtitle">将喜欢的 AO3 作品加入收藏，随时回访并跳转原文。</p>
+        <div id="favorites-list" class="card-list"></div>
+      </section>
+
+      <!-- 说明页 -->
+      <section id="page-about" class="page">
+        <h1>项目说明</h1>
+        <p class="subtitle">
+          这是为课堂作业打造的 “AO3 同人文导航与分类” Demo，聚焦安全、合规与可玩性：
+        </p>
+        <ul>
+          <li>仅展示作品标题、作者、摘要、标签、字数等公开元数据，不缓存正文。</li>
+          <li>每本作品都提供 “在 AO3 打开原文” 按钮，阅读体验完全在 AO3 官方站完成。</li>
+          <li>收藏夹通过 Supabase 记录你喜欢的作品，方便跨设备回访。</li>
+          <li>“生成本地 TXT” 按钮只在浏览器端运行，协助你复制 AO3 链接，再由本地脚本生成 TXT，仅供个人学习使用。</li>
+          <li>所有请求均遵循 AO3 爬虫政策：自定义 UA、延迟访问、不过度抓取，尊重创作者版权。</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 详情弹窗 -->
+    <div id="detail-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="detail-close" class="modal-close">×</button>
+        <h2 id="detail-title"></h2>
+        <p class="detail-author" id="detail-author"></p>
+        <p class="detail-meta" id="detail-meta"></p>
+        <p class="detail-meta" id="detail-extra"></p>
+        <p class="detail-tags" id="detail-tags"></p>
+        <p class="detail-summary" id="detail-summary"></p>
+        <div class="detail-actions">
+          <button id="detail-favorite" type="button">加入收藏</button>
+          <button id="detail-export" type="button">生成本地 TXT</button>
+          <a id="detail-ao3-link" href="#" target="_blank" rel="noopener noreferrer">
+            在 AO3 打开原文
+          </a>
+        </div>
+      </div>
+      <div class="modal-backdrop"></div>
+    </div>
+
+    <!-- Supabase JS（浏览器） -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2.48.0/dist/umd/supabase.js"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
